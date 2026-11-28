@@ -1,0 +1,185 @@
+/* One typeface (Verdana), black on white, one grey for the quiet lines.
+   The root size is 15px so that rem values land where Verdana reads well. */
+
+:root {
+  color-scheme: light only;
+  --ink: #000;
+  --ink-soft: #222;
+  --ink-faint: #555;
+  --paper: #fff;
+  --rule: #c9c9c9;
+  --accent: #000;
+  --max: 44rem;
+  --sans: Verdana, Geneva, "DejaVu Sans", Tahoma, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 15px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus {
+  left: 1rem; top: 0.5rem;
+  background: var(--ink); color: var(--paper);
+  padding: 0.4rem 0.7rem; z-index: 10;
+}
+
+.shell { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+.mono { font-size: 0.95em; }
+
+/* ---- header ---- */
+header.identity { padding: 2.6rem 0 1.1rem; border-bottom: 1px solid var(--ink); }
+h1 { font-size: 1.7rem; font-weight: bold; margin: 0 0 0.2rem; }
+header.identity a.brand { color: inherit; text-decoration: none; }
+.role { font-size: 1rem; color: var(--ink-soft); margin: 0 0 0.9rem; }
+.contactline { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
+.contactline span { white-space: nowrap; }
+.contactline .sep { color: var(--ink-faint); margin: 0 0.4rem; }
+
+/* ---- navigation ---- */
+nav.toc {
+  position: sticky; top: 0; background: var(--paper);
+  border-bottom: 1px solid var(--rule); z-index: 5;
+}
+nav.toc ul {
+  list-style: none; display: flex; flex-wrap: wrap; gap: 0.15rem 1.15rem;
+  margin: 0; padding: 0.55rem 0; font-size: 0.9rem;
+}
+nav.toc a { color: var(--ink-soft); text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid transparent; }
+nav.toc a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+nav.toc a[aria-current="page"] { color: var(--ink); font-weight: bold; border-bottom-color: var(--ink); }
+
+main { padding: 0.4rem 0 2rem; }
+
+h2 { font-size: 1.2rem; font-weight: bold; margin: 2.4rem 0 0.7rem; padding-top: 0.5rem; }
+h2:first-of-type { margin-top: 1.6rem; }
+h3 { font-size: 1rem; font-weight: bold; margin: 1.7rem 0 0.4rem; }
+h3 .count, h2 .count { color: var(--ink-faint); font-weight: normal; font-size: 0.85rem; }
+h4 { font-size: 0.95rem; font-weight: bold; margin: 1.1rem 0 0.2rem; }
+
+p { margin: 0 0 0.9rem; }
+.lede { font-size: 1.05rem; }
+
+/* links are black and carry an underline, since nothing else sets them apart */
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:visited { color: var(--ink); }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---- generic lists ---- */
+ul.plain { list-style: none; padding: 0; margin: 0 0 1rem; }
+ul.plain > li { padding: 0.55rem 0; border-top: 1px solid var(--rule); }
+ul.plain > li:last-child { border-bottom: 1px solid var(--rule); }
+ul.plain > li > b, ul.plain > li > strong { font-weight: bold; }
+.kind { font-size: 0.85rem; color: var(--ink-faint); margin-left: 0.4rem; }
+
+/* ---- tables ---- */
+.tablewrap { overflow-x: auto; margin: 0 0 1.1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+caption { text-align: left; color: var(--ink-faint); font-size: 0.85rem; padding-bottom: 0.45rem; }
+th, td {
+  text-align: left; padding: 0.45rem 0.9rem 0.45rem 0;
+  border-bottom: 1px solid var(--rule); vertical-align: top;
+}
+thead th { font-weight: bold; color: var(--ink); border-bottom: 1px solid var(--ink); }
+td.num, th.num { text-align: right; padding-right: 1.1rem; }
+
+/* one table per level per academic year: course, semester, link */
+table.courses { margin-top: 0.3rem; }
+table.courses col.cs { width: 52%; }
+table.courses col.sm { width: 38%; }
+table.courses col.ln { width: 10%; }
+table.courses tbody td.linkcell { white-space: nowrap; }
+
+/* ---- publication table ---- */
+table.pubs col.yr { width: 3.4rem; }
+table.pubs col.id { width: 9.6rem; }
+table.pubs td.yr { white-space: nowrap; }
+table.pubs tbody tr.theme th { font-weight: bold; padding: 1.15rem 0 0.25rem; border-bottom: 1px solid var(--rule); }
+table.pubs tbody tr.theme th .count { color: var(--ink-faint); font-weight: normal; }
+table.pubs .t { font-weight: bold; }
+table.pubs .dot { color: var(--ink-faint); }
+table.pubs .au, table.pubs .v { color: var(--ink-soft); }
+table.pubs .v { font-style: italic; }
+table.pubs .au b, table.pubs b.me { font-weight: bold; }
+table.pubs .n {
+  display: block; font-size: 0.85rem; color: var(--ink-faint);
+  font-style: normal; padding-top: 0.15rem;
+}
+table.pubs td.idcell { font-size: 0.85rem; overflow-wrap: anywhere; }
+
+/* ---- student table ---- */
+table.students col.yr { width: 8%; }
+table.students col.st { width: 24%; }
+table.students col.tp { width: 61%; }
+table.students col.lnk { width: 7%; }
+table.students td.yr, table.students td.linkcell { white-space: nowrap; }
+
+/* ---- small key/value tables ---- */
+table.kv col.k { width: 11rem; }
+table.kv th[scope="row"] { font-weight: bold; color: var(--ink); border-bottom: 1px solid var(--rule); }
+
+/* ---- open items ---- */
+.gap {
+  display: inline-block;
+  background: none; border: 1px dashed var(--ink); color: var(--ink);
+  padding: 0 0.3rem;
+  font-size: 0.85em; line-height: 1.55;
+}
+.gap::before { content: "open · "; font-weight: bold; }
+
+aside.note {
+  font-size: 0.9rem; color: var(--ink-soft);
+  border-left: 1px solid var(--ink); padding-left: 0.9rem; margin: 1.2rem 0;
+}
+aside.note p { margin: 0 0 0.4rem; }
+aside.note p:last-child { margin-bottom: 0; }
+
+/* ---- footer ---- */
+footer.site {
+  border-top: 1px solid var(--rule); padding: 1.4rem 0 3rem; margin-top: 1rem;
+  font-size: 0.85rem; color: var(--ink-faint);
+}
+footer.site .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+footer.site h3 { margin: 0 0 0.3rem; font-size: 0.85rem; color: var(--ink-faint); }
+footer.site ul { list-style: none; padding: 0; margin: 0 0 0.9rem; }
+footer.site li { padding: 0.1rem 0; }
+footer.site .updated { margin: 0.4rem 0 0; }
+
+@media (max-width: 34rem) {
+  html { font-size: 14.5px; }
+  h1 { font-size: 1.5rem; }
+  header.identity { padding-top: 2rem; }
+  .contactline span { white-space: normal; }
+  .tablewrap table { min-width: 44rem; }
+  .tablewrap table.students { min-width: 0; }
+  table.courses { font-size: 0.85rem; }
+  table.students col.st { width: 27%; }
+  .tablewrap::after {
+    content: "Table continues to the right \2192";
+    display: block;
+    font-size: 0.85rem; color: var(--ink-faint); padding-top: 0.4rem;
+  }
+  .tablewrap.studentswrap::after { content: none; }
+  .pubswrap table { min-width: 40rem; }
+  .pubswrap td.idcell { white-space: nowrap; }
+  table.kv col.k { width: 7rem; }
+  footer.site .cols { grid-template-columns: 1fr; }
+}
+
+@media print {
+  nav.toc, .skip { display: none; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .gap { border-style: solid; }
+  a { color: #000; text-decoration: none; }
+}
