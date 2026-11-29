@@ -125,6 +125,15 @@ table.students col.tp { width: 61%; }
 table.students col.lnk { width: 7%; }
 table.students td.yr, table.students td.linkcell { white-space: nowrap; }
 
+/* ---- doctoral table: student, topic, co-supervisor ---- */
+table.doctoral col.dst { width: 18%; }
+table.doctoral col.dtp { width: 62%; }
+table.doctoral col.dco { width: 20%; }
+
+/* ---- projects in progress: student and topic ---- */
+table.current col.cst { width: 22%; }
+table.current col.ctp { width: 78%; }
+
 /* ---- small key/value tables ---- */
 table.kv col.k { width: 11rem; }
 table.kv th[scope="row"] { font-weight: bold; color: var(--ink); border-bottom: 1px solid var(--rule); }
@@ -170,7 +179,7 @@ footer.site .updated { margin: 0.4rem 0 0; }
   header.identity { padding-top: 2rem; }
   .contactline span { white-space: normal; }
   .tablewrap table { min-width: 44rem; }
-  .tablewrap table.students { min-width: 0; }
+  .tablewrap table.students, .tablewrap table.doctoral, .tablewrap table.current { min-width: 0; }
   table.courses { font-size: 0.85rem; }
   table.students col.st { width: 27%; }
   .tablewrap::after {
@@ -178,7 +187,7 @@ footer.site .updated { margin: 0.4rem 0 0; }
     display: block;
     font-size: 0.85rem; color: var(--ink-faint); padding-top: 0.4rem;
   }
-  .tablewrap.studentswrap::after { content: none; }
+  .tablewrap.studentswrap::after, .tablewrap.doctoralwrap::after, .tablewrap.currentwrap::after { content: none; }
   .pubswrap table { min-width: 40rem; }
   .pubswrap td.idcell { white-space: nowrap; }
   table.kv col.k { width: 7rem; }
