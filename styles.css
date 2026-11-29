@@ -138,6 +138,14 @@ table.kv th[scope="row"] { font-weight: bold; color: var(--ink); border-bottom: 
 }
 .gap::before { content: "open · "; font-weight: bold; }
 
+/* topics I teach inside a course: the same frame as an open item, without the open prefix */
+.topic {
+  display: inline-block;
+  background: none; border: 1px dashed var(--ink); color: var(--ink);
+  padding: 0 0.3rem;
+  font-size: 0.85em; line-height: 1.55;
+}
+
 aside.note {
   font-size: 0.9rem; color: var(--ink-soft);
   border-left: 1px solid var(--ink); padding-left: 0.9rem; margin: 1.2rem 0;
