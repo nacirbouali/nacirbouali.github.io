@@ -130,10 +130,6 @@ table.doctoral col.dst { width: 18%; }
 table.doctoral col.dtp { width: 62%; }
 table.doctoral col.dco { width: 20%; }
 
-/* ---- projects in progress: student and topic ---- */
-table.current col.cst { width: 22%; }
-table.current col.ctp { width: 78%; }
-
 /* ---- small key/value tables ---- */
 table.kv col.k { width: 11rem; }
 table.kv th[scope="row"] { font-weight: bold; color: var(--ink); border-bottom: 1px solid var(--rule); }
